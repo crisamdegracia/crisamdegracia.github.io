@@ -469,7 +469,8 @@ h1, h2, h3 { font-family: var(--display); }
 .contact-main { padding-bottom: 34px; max-width: 760px; }
 .contact .giant { margin-bottom: 22px; font-size: clamp(1.8rem, 3.7vw, 4.2rem); }
 .contact .giant em { color: var(--paper); }
-.contact-photo { align-self: end; justify-self: end; width: 100%; height: auto; max-height: 92vh; object-fit: contain; object-position: bottom right; }
+.contact-figure { display: flex; align-items: flex-end; justify-content: flex-end; min-width: 0; }
+.contact-photo { width: 100%; height: auto; max-height: 92vh; object-fit: contain; object-position: bottom right; }
 
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; padding: 26px; border-radius: 16px; background: var(--card); box-shadow: 10px 10px 0 var(--ink); }
 .contact-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.8rem; }
@@ -554,7 +555,7 @@ h1, h2, h3 { font-family: var(--display); }
 	.contact { grid-template-columns: minmax(0, 1fr); padding-left: 0; gap: 0; }
 	.contact-main { padding: 0 var(--gutter) 10px; }
 	.contact-form { grid-template-columns: minmax(0, 1fr); padding: 18px; box-shadow: 6px 6px 0 var(--ink); }
-	.contact-photo { justify-self: center; max-height: 440px; object-position: bottom center; }
+	.contact-photo { max-height: 460px; object-position: bottom center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
