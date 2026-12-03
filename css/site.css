@@ -461,15 +461,18 @@ h1, h2, h3 { font-family: var(--display); }
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-	gap: 3vw;
+	grid-template-areas: "main photo" "foot photo";
+	grid-template-rows: 1fr auto;
+	column-gap: 3vw;
 	padding: clamp(90px, 12vh, 140px) 0 0 var(--gutter);
 	background: var(--accent);
 	color: var(--ink);
 }
-.contact-main { padding-bottom: 34px; max-width: 760px; }
+.contact-main { grid-area: main; max-width: 760px; }
+.contact-foot { grid-area: foot; padding: 34px 0; }
 .contact .giant { margin-bottom: 22px; font-size: clamp(1.8rem, 3.7vw, 4.2rem); }
 .contact .giant em { color: var(--paper); }
-.contact-figure { display: flex; align-items: flex-end; justify-content: flex-end; min-width: 0; }
+.contact-figure { grid-area: photo; display: flex; align-items: flex-end; justify-content: flex-end; min-width: 0; }
 .contact-photo { width: 100%; height: auto; max-height: 92vh; object-fit: contain; object-position: bottom right; }
 
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; padding: 26px; border-radius: 16px; background: var(--card); box-shadow: 10px 10px 0 var(--ink); }
@@ -486,7 +489,7 @@ h1, h2, h3 { font-family: var(--display); }
 .form-status[data-kind="ok"] { color: #166534; }
 .form-status[data-kind="error"] { color: #b91c1c; }
 .form-note { margin: 0; font-size: 0.75rem; color: #4a4550; }
-.contact .row { margin-top: 34px; gap: 8px 24px; font-weight: 600; font-size: 0.92rem; }
+.contact .row { gap: 8px 24px; font-weight: 600; font-size: 0.92rem; }
 .copyright { margin: 28px 0 0; font-size: 0.8rem; }
 
 /* ---------- smaller screens ---------- */
@@ -552,8 +555,10 @@ h1, h2, h3 { font-family: var(--display); }
 	.more-head { max-width: none; right: var(--gutter); bottom: 0; }
 	.more-grid { grid-template-columns: minmax(0, 1fr); }
 
-	.contact { grid-template-columns: minmax(0, 1fr); padding-left: 0; gap: 0; }
+	.contact { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "photo" "foot"; grid-template-rows: auto; padding-left: 0; }
 	.contact-main { padding: 0 var(--gutter) 10px; }
+	/* a dark base under the photo, so the waist-up cut reads as standing behind it */
+	.contact-foot { position: relative; padding: 26px var(--gutter) 30px; background: var(--ink); color: var(--paper); }
 	.contact-form { grid-template-columns: minmax(0, 1fr); padding: 18px; box-shadow: 6px 6px 0 var(--ink); }
 	.contact-photo { max-height: 460px; object-position: bottom center; }
 }
