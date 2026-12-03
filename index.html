@@ -13,11 +13,11 @@
 	<script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Crisam De Gracia | Web Developer, SEO &amp; AI Automation</title>
-	<meta name="description" content="Crisam De Gracia (Sam) designs and builds fast, search-friendly websites, with SEO and AI automation on top. Founder of Auriros, a digital marketing studio." />
+	<meta name="description" content="Crisam De Gracia (Sam) designs and builds fast, search-friendly websites, with SEO and AI automation on top. 9 years building for the web." />
 	<meta name="author" content="Crisam De Gracia" />
 	<link rel="canonical" href="https://crisamdegracia.github.io/" />
-	<meta name="theme-color" content="#05040a" />
-	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#efeae2" />
+	<meta name="color-scheme" content="light" />
 	<script type="application/ld+json">
 	{
 	  "@context": "https://schema.org",
@@ -29,8 +29,8 @@
 	      "alternateName": "Sam",
 	      "url": "https://crisamdegracia.github.io/",
 	      "image": "https://crisamdegracia.github.io/assets/images/og-image.png",
-	      "jobTitle": "Founder, Auriros",
-	      "description": "Web design and development, with technical SEO and AI automation. Founder of Auriros, a digital marketing studio.",
+	      "jobTitle": "Web Developer",
+	      "description": "Web design and development, with technical SEO and AI automation. Runs Auriros, a digital marketing studio.",
 	      "worksFor": {
 	        "@type": "Organization",
 	        "name": "Auriros",
@@ -70,7 +70,7 @@
 	      "@id": "https://crisamdegracia.github.io/#profile",
 	      "url": "https://crisamdegracia.github.io/",
 	      "name": "Crisam De Gracia | Web Developer, SEO & AI Automation",
-	      "dateModified": "2026-11-01",
+	      "dateModified": "2026-12-04",
 	      "isPartOf": {
 	        "@id": "https://crisamdegracia.github.io/#website"
 	      },
@@ -85,22 +85,23 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Crisam De Gracia" />
 	<meta property="og:title" content="Crisam De Gracia | Web Developer, SEO &amp; AI Automation" />
-	<meta property="og:description" content="I design and build fast websites that get found, with SEO and AI automation on top. Founder of Auriros." />
+	<meta property="og:description" content="I design and build fast websites that get found, with SEO and AI automation on top." />
 	<meta property="og:url" content="https://crisamdegracia.github.io/" />
 	<meta property="og:image" content="https://crisamdegracia.github.io/assets/images/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Crisam De Gracia: websites that get found, with SEO and AI automation" />
+	<meta property="og:image:alt" content="Sam De Gracia with the headline: websites that get found" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:creator" content="@crisamdegracia" />
 	<meta name="twitter:title" content="Crisam De Gracia | Web Developer, SEO &amp; AI Automation" />
-	<meta name="twitter:description" content="I design and build fast websites that get found, with SEO and AI automation on top. Founder of Auriros." />
+	<meta name="twitter:description" content="I design and build fast websites that get found, with SEO and AI automation on top." />
 	<meta name="twitter:image" content="https://crisamdegracia.github.io/assets/images/og-image.png" />
 
 	<link rel="icon" href="/assets/images/sm2.png" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Syne:wght@500;800&display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet" />
+	<link rel="preload" as="image" href="/assets/images/hero/sam.webp" fetchpriority="high" />
 	<link rel="stylesheet" href="css/site.css" />
 
 	<script type="importmap">
@@ -114,7 +115,7 @@
 	</script>
 	<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" />
 	<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.min.js" />
-	<link rel="modulepreload" href="js/character.js" />
+	<link rel="modulepreload" href="js/hero.js" />
 	<link rel="modulepreload" href="js/techstack.js" />
 	<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 	<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -130,13 +131,8 @@
 
 	<a class="skip-link" href="#main">Skip to content</a>
 
-	<div class="glow"></div>
-	<div class="spot"></div>
-	<canvas id="scene" aria-hidden="true"></canvas>
-	<div class="fade"></div>
-
-	<header class="nav">
-		<a href="#hero" aria-label="Back to top">Sam</a>
+	<header class="nav" data-tone="paper">
+		<a class="brand" href="#hero" aria-label="Back to top">SAM<i>.</i></a>
 		<nav aria-label="Main">
 			<a href="#about">About</a>
 			<a href="#work">Work</a>
@@ -145,43 +141,63 @@
 	</header>
 
 	<main id="main" tabindex="-1">
-		<!-- HERO -->
-		<section id="hero" class="screen">
-			<div class="panel hero-copy">
-				<h1>
-					<span class="eyebrow">Hi, I'm Sam. I build</span>
-					<span class="accent">Websites</span>
-					<span class="line2">that get found</span>
-					<span class="sub">Web design and development, with the SEO and AI automation to back it up. Founder of Auriros, a digital marketing studio.</span>
-				</h1>
-				<div class="cta">
-					<a class="btn primary" href="#work">See my work</a>
-					<a class="btn" href="#contact">Get in touch</a>
+		<!-- HERO: the page itself, with a lens that shows its wireframe (js/hero.js) -->
+		<section id="hero" class="hero" data-tone="paper">
+			<div class="hero-layer hero-live">
+				<svg class="word a" viewBox="0 14 300 166" preserveAspectRatio="none" aria-hidden="true"><text y="176" textLength="300" lengthAdjust="spacingAndGlyphs">WEB</text></svg>
+				<svg class="word b" viewBox="0 14 500 166" preserveAspectRatio="none" aria-hidden="true"><text y="176" textLength="500" lengthAdjust="spacingAndGlyphs">SITES</text></svg>
+				<img class="me" src="/assets/images/hero/sam.webp" alt="Sam, web developer, arms crossed" width="1015" height="1600" fetchpriority="high" />
+				<div class="hero-copy">
+					<h1 class="hero-title"><span class="hi">Hi, I'm Sam. I build websites</span> <span class="big">that get found.</span></h1>
+					<p class="sub">Web design and development, with the SEO and AI automation to back it up.</p>
+					<div class="cta">
+						<a class="btn" href="#work">See my work &darr;</a>
+						<a class="btn ghost" href="#contact">Get in touch</a>
+					</div>
 				</div>
+				<div class="side">
+					<b>9<i>+</i></b>
+					<span>years building websites</span>
+					<p>Based in the Philippines<br />Working worldwide</p>
+				</div>
+				<button class="toggle" type="button" aria-pressed="false" hidden>&lt;/&gt; Wireframe</button>
+				<span class="tag tag-svg" aria-hidden="true">&lt;svg&gt; headline, sharp at any size</span>
+				<span class="tag tag-img" aria-hidden="true">&lt;img alt&gt; WebP, 123 KB</span>
+				<span class="tag tag-h1" aria-hidden="true">&lt;h1&gt; what Google reads first</span>
 			</div>
-			<div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
+			<div class="ring" aria-hidden="true"></div>
+			<p class="hint" aria-hidden="true" hidden>move your cursor: wireframe &harr; live</p>
 		</section>
 
 		<!-- ABOUT -->
-		<section id="about" class="screen">
-			<div class="panel">
-				<p class="label">About me</p>
-				<h2 data-reveal>Crisam De Gracia</h2>
-				<p class="lead" data-reveal>I'm Sam, founder of Auriros, a digital marketing studio. I design and build websites that load fast, look sharp and are easy to manage, then make sure they get found on Google and cited by AI.</p>
+		<section id="about" class="about band night" data-tone="night">
+			<div class="about-copy">
+				<p class="label">About Crisam &ldquo;Sam&rdquo; De Gracia</p>
+				<h2 class="statement" data-reveal>I design it, build it, and make sure people <em>find it.</em></h2>
 				<p class="lead" data-reveal>I've spent 9 years building sites for clients in the Philippines, Japan, Canada and Australia, in WordPress, Astro or custom HTML, CSS, JavaScript and PHP. When a project needs it, I add automation with n8n and LLM APIs to take the busywork off your plate.</p>
-				<div class="social" data-reveal>
-					<a href="https://auriros.com" target="_blank" rel="noopener noreferrer">Auriros</a>
-					<a href="https://github.com/crisamdegracia" target="_blank" rel="noopener noreferrer">GitHub</a>
-					<a href="https://www.linkedin.com/in/crisam-de-gracia-48a148103/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+				<ol class="years" data-reveal>
+					<li><b>2016</b><span>Taught myself to code: Flatiron School, Codecademy, Udemy.</span></li>
+					<li><b>9<i>yrs</i></b><span>Web developer and SEO, freelance.</span></li>
+					<li><b>Now</b><span>Running <a href="https://auriros.com" target="_blank" rel="noopener noreferrer">Auriros</a>, my own digital marketing studio.</span></li>
+				</ol>
+				<div class="row" data-reveal>
+					<a class="btn ghost" href="https://github.com/crisamdegracia" target="_blank" rel="noopener noreferrer">GitHub</a>
+					<a class="btn ghost" href="https://www.linkedin.com/in/crisam-de-gracia-48a148103/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 				</div>
 			</div>
+			<figure class="about-photo">
+				<img src="/assets/images/photos/dramatic.webp" alt="Portrait of Sam lit in orange" width="1000" height="1241" loading="lazy" />
+			</figure>
 		</section>
 
 		<!-- WHAT I DO -->
-		<section id="what" class="screen">
-			<div class="panel">
-				<p class="label">What I do</p>
-				<div class="card-panel" data-reveal>
+		<section id="what" class="what band" data-tone="paper">
+			<h2 class="giant" data-reveal>What I <em>do</em></h2>
+			<div class="what-grid">
+				<figure class="what-photo" aria-hidden="true">
+					<img src="/assets/images/photos/standing.webp" alt="" width="488" height="1500" loading="lazy" />
+				</figure>
+				<div class="skills" data-reveal>
 					<div class="skill open">
 						<button type="button" aria-expanded="true"><span>Web design &amp; development</span><i></i></button>
 						<div class="body"><div>
@@ -207,37 +223,24 @@
 			</div>
 		</section>
 
-		<!-- CAREER
-			 NOTE: years/roles below are drawn from the old portfolio copy; confirm or edit before publishing. -->
-		<section id="career" class="screen career">
-			<div style="width:100%">
-				<h2 data-reveal>My career <b>&amp; experience</b></h2>
-				<div class="timeline">
-					<div class="tl-line"></div>
-					<div class="tl-line-fill"></div>
-
-					<div class="tl-item">
-						<div class="tl-role"><h3>Self-taught web developer</h3><p>Flatiron School, CodeCademy, Udemy</p></div>
-						<div class="tl-desc"><span class="tl-year">2016</span><p>Started building real skills in HTML, CSS, JavaScript and PHP, learning from online courses and shipping small projects.</p></div>
-					</div>
-
-					<div class="tl-item">
-						<div class="tl-role"><h3>Web developer &amp; SEO</h3><p>Freelance</p></div>
-						<div class="tl-desc"><span class="tl-year">9 years</span><p>Websites and on-page SEO for clients in the Philippines, Japan, Canada and Australia, built with WordPress, Elementor and custom PHP.</p></div>
-					</div>
-
-					<div class="tl-item">
-						<div class="tl-role"><h3>Founder</h3><p>Auriros</p></div>
-						<div class="tl-desc"><span class="tl-year">Now</span><p>A digital marketing studio: web design and development first, plus SEO, AEO, tracking and AI automation. I build the automations myself with n8n and LLM APIs.</p></div>
-					</div>
-				</div>
-			</div>
+		<!-- PROCESS -->
+		<section id="process" class="process band night" data-tone="night">
+			<figure class="process-photo">
+				<img src="/assets/images/photos/sketch.webp" alt="Sam sketching a website layout on glass" width="1600" height="893" loading="lazy" />
+				<figcaption><h2 data-reveal>From wireframe <br /><em>to live</em></h2></figcaption>
+			</figure>
+			<ol class="steps">
+				<li data-reveal><b aria-hidden="true">01</b><h3>Plan</h3><p>What the site has to do, who it is for and which pages it needs.</p></li>
+				<li data-reveal><b aria-hidden="true">02</b><h3>Design</h3><p>A wireframe first, then the real look, so you see it before it is built.</p></li>
+				<li data-reveal><b aria-hidden="true">03</b><h3>Build</h3><p>WordPress, Astro or custom code: fast, mobile friendly and easy to update.</p></li>
+				<li data-reveal><b aria-hidden="true">04</b><h3>Launch</h3><p>Structured data, tracking and Search Console set up, so you can see who finds you.</p></li>
+			</ol>
 		</section>
 
 		<!-- WORK: the websites, as a horizontal slide -->
-		<section id="work" class="work">
+		<section id="work" class="work" data-tone="paper">
 			<div class="work-head">
-				<h2>My <b>Work</b></h2>
+				<h2 class="giant">My <em>work</em></h2>
 				<p>6 websites &rarr;</p>
 			</div>
 			<div class="work-viewport">
@@ -309,10 +312,13 @@
 		</section>
 
 		<!-- MORE WORK: SEO and automation, as a plain grid so the page stays short -->
-		<section id="more" class="more">
-			<div class="more-head" data-reveal>
-				<h2>SEO <b>&amp; automation</b></h2>
-				<p>Rankings, tracking and workflows behind the sites.</p>
+		<section id="more" class="more night" data-tone="night">
+			<div class="more-banner">
+				<img src="/assets/images/photos/desk.webp" alt="Sam working on a laptop" width="1920" height="1072" loading="lazy" />
+				<div class="more-head" data-reveal>
+					<h2 class="giant">SEO <em>&amp; automation</em></h2>
+					<p>Rankings, tracking and workflows behind the sites.</p>
+				</div>
 			</div>
 			<div class="more-grid" data-reveal>
 				<article class="card">
@@ -370,19 +376,19 @@
 
 				<div class="more-tile">
 					<p>Have a project in mind?</p>
-					<a class="btn primary" href="#contact">Get in touch</a>
+					<a class="btn" href="#contact">Get in touch</a>
 				</div>
 			</div>
 		</section>
 
 		<!-- TECH STACK -->
-		<section id="stack" class="stack">
-			<h2>My <b>techstack</b></h2>
+		<section id="stack" class="stack" data-tone="paper">
+			<h2 class="giant">My <em>techstack</em></h2>
 			<canvas id="stackCanvas" role="img" aria-label="Floating spheres with the logos of Claude, Gemini, n8n, Postgres, Node.js, WordPress, Elementor, Astro, HTML, CSS, JavaScript, PHP, Cloudflare, Search Console, Tag Manager, Analytics, Semrush and GitHub" style="touch-action: pan-y"></canvas>
 		</section>
 
 		<!-- TOOLS MARQUEE (white logos, loops forever; main.js duplicates the list so the loop is seamless) -->
-		<section id="tools" class="marquee" aria-label="Tools I work with">
+		<section id="tools" class="marquee night" aria-label="Tools I work with" data-tone="night">
 			<p class="marquee-label">Tools I work with</p>
 			<div class="marquee-viewport">
 				<div class="marquee-track">
@@ -413,20 +419,11 @@
 		</section>
 	</main>
 
-	<footer id="contact" class="contact">
-		<div class="contact-grid">
-			<div class="contact-copy">
-				<p class="label">Contact</p>
-				<h2>Let's build something that works.</h2>
-				<p class="lead">Got a site to build, rankings to win or a workflow to automate? Send me a message and I'll reply soon.</p>
-				<div class="row">
-					<a class="btn primary" href="mailto:crisamdegracia@gmail.com">crisamdegracia@gmail.com</a>
-					<a class="btn" href="https://auriros.com" target="_blank" rel="noopener noreferrer">Auriros</a>
-					<a class="btn" href="https://www.linkedin.com/in/crisam-de-gracia-48a148103/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-					<a class="btn" href="https://github.com/crisamdegracia" target="_blank" rel="noopener noreferrer">GitHub</a>
-				</div>
-			</div>
-
+	<footer id="contact" class="contact" data-tone="accent">
+		<div class="contact-main">
+			<p class="label">Contact</p>
+			<h2 class="giant">Let's build <br />your <em>website.</em></h2>
+			<p class="lead">Got a site to build, rankings to win or a workflow to automate? Send me a message and I'll reply soon.</p>
 			<form class="contact-form" id="contactForm" novalidate>
 				<label>Your name
 					<input type="text" name="name" autocomplete="name" maxlength="100" required />
@@ -446,14 +443,20 @@
 					<textarea name="message" rows="5" maxlength="2000" required></textarea>
 				</label>
 				<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-				<button class="btn primary" type="submit">Send message</button>
+				<button class="btn" type="submit">Send message</button>
 				<p class="form-status" role="status" aria-live="polite"></p>
 				<p class="form-note">Your message is delivered to my inbox by Formsubmit. I only use it to reply to you.</p>
 			</form>
+			<div class="row">
+				<a href="mailto:crisamdegracia@gmail.com">crisamdegracia@gmail.com</a>
+				<a href="https://auriros.com" target="_blank" rel="noopener noreferrer">Auriros</a>
+				<a href="https://www.linkedin.com/in/crisam-de-gracia-48a148103/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+				<a href="https://github.com/crisamdegracia" target="_blank" rel="noopener noreferrer">GitHub</a>
+			</div>
+			<p class="copyright">Crisam De Gracia &copy; <span id="year">2026</span>. All rights reserved.</p>
 		</div>
-		<p class="copyright">Crisam De Gracia &copy; <span id="year">2026</span>. All rights reserved.</p>
+		<img class="contact-photo" src="/assets/images/photos/pointing.webp" alt="Sam smiling and pointing to the contact form" width="971" height="1300" loading="lazy" />
 	</footer>
 
-	<div class="orb" id="orb"></div>
 </body>
 </html>

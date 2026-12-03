@@ -1,4 +1,4 @@
-import { view } from "./character.js";
+import "./hero.js";
 import "./techstack.js";
 
 /*
@@ -7,15 +7,32 @@ import "./techstack.js";
  */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const narrow = window.matchMedia("(max-width: 800px)");
 const { gsap, ScrollTrigger, Lenis } = window;
 
 /* ---------- footer year ---------- */
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
+/* ---------- nav: take the colour of the section under it ---------- */
+const nav = document.querySelector(".nav");
+const toned = [...document.querySelectorAll("main [data-tone], footer[data-tone]")];
+function paintNav() {
+	const line = nav.offsetHeight / 2;
+	const under = toned.find((el) => {
+		const r = el.getBoundingClientRect();
+		return r.top <= line && r.bottom > line;
+	});
+	if (under) nav.dataset.tone = under.dataset.tone;
+	nav.classList.toggle("solid", window.scrollY > 40);
+}
+if (nav) {
+	window.addEventListener("scroll", paintNav, { passive: true });
+	window.addEventListener("resize", paintNav);
+	paintNav();
+}
+
 /* ---------- project thumbnails: a colour spotlight follows the cursor ---------- */
-// Each screenshot is shown as a purple duotone; a second, full-colour copy sits on top and is
+// Each screenshot is shown as an orange duotone; a second, full-colour copy sits on top and is
 // masked (in CSS) to a soft circle at the pointer position.
 if (window.matchMedia("(hover: hover)").matches) {
 	document.querySelectorAll(".card-media:not(.card-media--diagram)").forEach((media) => {
@@ -114,7 +131,8 @@ if (gsap && ScrollTrigger) {
 	/* ---------- smooth scroll ---------- */
 	let lenis = null;
 	if (Lenis && !reduceMotion) {
-		lenis = new Lenis({ lerp: 0.1 });		lenis.on("scroll", ScrollTrigger.update);
+		lenis = new Lenis({ lerp: 0.1 });
+		lenis.on("scroll", ScrollTrigger.update);
 		gsap.ticker.add((time) => lenis.raf(time * 1000));
 		gsap.ticker.lagSmoothing(0);
 	}
@@ -129,99 +147,6 @@ if (gsap && ScrollTrigger) {
 			else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 		});
 	});
-
-	/* ---------- character states per section ---------- */
-	const STATES = {
-		hero: { x: -0.25, y: 0, scale: 1, rotY: 0, vis: 1, monitor: 0 },
-		about: { x: -0.26, y: 0, scale: 0.95, rotY: 0.35, vis: 1, monitor: 0 },
-		what: { x: -0.32, y: -0.15, scale: 0.8, rotY: 0.2, vis: 1, monitor: 1 },
-		career: { x: -0.75, y: -0.15, scale: 0.8, rotY: 0.6, vis: 0, monitor: 0 },
-	};
-
-	// on phones the text sits under the character, so it only stays for the hero
-	function stateFor(name) {
-		const s = { ...STATES[name] };
-		if (narrow.matches) {
-			s.scale *= 0.8;
-			if (name !== "hero") s.vis = 0;
-		}
-		return s;
-	}
-
-	function goTo(name) {
-		const s = stateFor(name);
-		if (reduceMotion) { Object.assign(view, s); return; }
-		gsap.to(view, { ...s, duration: 1.3, ease: "power3.inOut", overwrite: true });
-	}
-
-	Object.keys(STATES).forEach((name) => {
-		ScrollTrigger.create({
-			trigger: `#${name}`,
-			start: "top 55%",
-			// "career" stays active to the end of the page, so a jump straight past it
-			// (End key, nav link, scroll restore) still hides the character
-			end: name === "career" ? "max" : "bottom 55%",
-			onToggle: (self) => { if (self.isActive) goTo(name); },
-		});
-	});
-
-	// intro
-	if (!reduceMotion) {
-		gsap.from(view, { vis: 0, scale: 0.8, duration: 1.6, ease: "power3.out", delay: 0.2 });
-		gsap.from(".hero-copy > *", { y: 30, opacity: 0, duration: 1, stagger: 0.12, delay: 0.5, ease: "power3.out" });
-	}
-
-	/* ---------- nav highlight ---------- */
-	const links = document.querySelectorAll(".nav nav a");
-	["about", "work", "contact"].forEach((id) => {
-		ScrollTrigger.create({
-			trigger: `#${id}`,
-			// the Work link stays lit through the SEO & automation grid too
-			endTrigger: id === "work" ? "#more" : `#${id}`,
-			start: "top 50%",
-			end: "bottom 50%",
-			onToggle: (self) => {
-				links.forEach((l) => l.classList.toggle("active", self.isActive && l.getAttribute("href") === `#${id}`));
-			},
-		});
-	});
-
-	/* ---------- reveal on scroll ---------- */
-	if (!reduceMotion) {
-		gsap.utils.toArray("[data-reveal]").forEach((el) => {
-			gsap.from(el, {
-				y: 40,
-				opacity: 0,
-				duration: 0.9,
-				ease: "power3.out",
-				scrollTrigger: { trigger: el, start: "top 85%", once: true },
-			});
-		});
-	}
-
-	/* ---------- career timeline ---------- */
-	const fill = document.querySelector(".tl-line-fill");
-	if (fill && !reduceMotion) {
-		gsap.fromTo(
-			fill,
-			{ scaleY: 0 },
-			{
-				scaleY: 1,
-				ease: "none",
-				scrollTrigger: { trigger: ".timeline", start: "top 65%", end: "bottom 60%", scrub: true },
-			}
-		);
-		gsap.utils.toArray(".tl-item").forEach((item) => {
-			gsap.from(item.children, {
-				y: 36,
-				opacity: 0,
-				duration: 0.8,
-				stagger: 0.1,
-				ease: "power3.out",
-				scrollTrigger: { trigger: item, start: "top 80%", once: true },
-			});
-		});
-	}
 
 	/* ---------- work: vertical scroll drives a horizontal slide ---------- */
 	const work = document.getElementById("work");
@@ -259,7 +184,38 @@ if (gsap && ScrollTrigger) {
 		}
 	}
 
+	/* ---------- nav highlight ---------- */
+	const links = document.querySelectorAll(".nav nav a");
+	["about", "work", "contact"].forEach((id) => {
+		ScrollTrigger.create({
+			trigger: `#${id}`,
+			// the Work link stays lit through the SEO & automation grid too
+			endTrigger: id === "work" ? "#more" : `#${id}`,
+			start: "top 50%",
+			end: "bottom 50%",
+			onToggle: (self) => {
+				links.forEach((l) => l.classList.toggle("active", self.isActive && l.getAttribute("href") === `#${id}`));
+			},
+		});
+	});
+
+	/* ---------- reveal on scroll ---------- */
+	if (!reduceMotion) {
+		gsap.utils.toArray("[data-reveal]").forEach((el) => {
+			gsap.from(el, {
+				y: 40,
+				opacity: 0,
+				duration: 0.9,
+				ease: "power3.out",
+				scrollTrigger: { trigger: el, start: "top 85%", once: true },
+			});
+		});
+	}
+
 	// layout shifts when fonts / images arrive
 	window.addEventListener("load", () => ScrollTrigger.refresh());
-	narrow.addEventListener("change", () => ScrollTrigger.refresh());
+	// opening a "What I do" row changes the page height under the pinned Work slide
+	document.querySelector(".skills")?.addEventListener("transitionend", (e) => {
+		if (e.propertyName === "grid-template-rows") ScrollTrigger.refresh();
+	});
 }

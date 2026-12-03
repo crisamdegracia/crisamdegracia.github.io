@@ -52,10 +52,10 @@ function init() {
 	const key = new THREE.DirectionalLight(0xffffff, 1.6);
 	key.position.set(-3, 5, 8);
 	scene.add(key);
-	const rimL = new THREE.PointLight(0x8b5cf6, 120, 30, 2);
+	const rimL = new THREE.PointLight(0xff5a1f, 90, 30, 2);
 	rimL.position.set(-8, 3, -3);
 	scene.add(rimL);
-	const rimR = new THREE.PointLight(0x6d4aff, 90, 30, 2);
+	const rimR = new THREE.PointLight(0xffb38a, 60, 30, 2);
 	rimR.position.set(8, -2, -3);
 	scene.add(rimR);
 

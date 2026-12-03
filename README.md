@@ -1,6 +1,6 @@
 # crisamdegracia.github.io
 
-Personal portfolio of Crisam "Sam" De Gracia: web design and development, with technical SEO and AI automation. Founder of [Auriros](https://auriros.com).
+Personal portfolio of Crisam "Sam" De Gracia: web design and development, with technical SEO and AI automation. Studio: [Auriros](https://auriros.com).
 
 Live at https://crisamdegracia.github.io/
 
@@ -8,7 +8,7 @@ Live at https://crisamdegracia.github.io/
 
 A static, build-free single page served by GitHub Pages.
 
-- A 3D character (Three.js) that follows the cursor, with scroll-driven scenes (GSAP ScrollTrigger + Lenis)
+- "Wireframe to Live" design: off-white, near-black and one orange. The hero shows its own wireframe through a lens that follows the cursor
 - A horizontal "My Work" slide of websites (a plain swipeable row on phones), a grid of SEO and automation projects below it, a physics "techstack" (cannon-es) and a looping tools marquee
 - Plain HTML content, so it still reads without JavaScript
 
@@ -20,10 +20,11 @@ Libraries load from CDNs with pinned versions (see the import map and script tag
 | --- | --- |
 | `index.html` | The page and all its content |
 | `css/site.css` | Styles |
-| `js/main.js` | Scroll choreography, accordion, marquee, project spotlight, contact form |
-| `js/character.js` | The 3D character and the fixed canvas |
+| `js/main.js` | Nav colours, scroll choreography, accordion, marquee, project spotlight, contact form |
+| `js/hero.js` | The hero wireframe lens |
+| `js/character.js` | The earlier 3D character. Not loaded any more, kept in case it comes back |
 | `js/techstack.js` | The falling logo spheres |
-| `assets/images/` | Logos and images (`work/` holds the WebP project thumbnails) |
+| `assets/images/` | Logos and images (`work/` project thumbnails, `hero/` cut-out and wireframe, `photos/` section photos) |
 | `v1/` | The previous site (2024), kept online but `noindex` |
 
 The old site is also saved as the git tag `v1-2024` and the branch `archive-v1-2024`.
